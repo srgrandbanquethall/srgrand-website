@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - SR Grand Banquet Hall</title>
+    <meta name="description" content="View our gallery of events hosted at SR Grand Banquet Hall. Weddings, corporate events, celebrations & more.">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        /* Gallery Carousel Styles */
+        .gallery-carousel-wrapper {
+            position: relative;
+            padding: 0 60px;
+        }
+        
+        .gallery-carousel {
+            overflow: hidden;
+        }
+        
+        .gallery-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-slide {
+            min-width: 33.333%;
+            padding: 0 10px;
+            flex-shrink: 0;
+        }
+        
+        .gallery-slide .gallery-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+        
+        .gallery-slide .gallery-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+        
+        .gallery-slide .gallery-image:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-slide .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(212, 175, 55, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-slide .gallery-image:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-slide .gallery-overlay i {
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .gallery-slide h5 {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        /* Navigation Buttons */
+        .gallery-carousel-wrapper .carousel-btn {
+            position: absolute;
+            top: 40%;
+            transform: translateY(-50%);
+            width: 45px;
+            height: 45px;
+            background: var(--gold);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gallery-carousel-wrapper .carousel-btn:hover {
+            background: var(--gold-dark);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .gallery-carousel-wrapper .carousel-btn.prev-btn {
+            left: 0;
+        }
+        
+        .gallery-carousel-wrapper .carousel-btn.next-btn {
+            right: 0;
+        }
+        
+        .gallery-carousel-wrapper .carousel-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        /* Page Counter */
+        .gallery-counter {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #666;
+        }
+        
+        .gallery-counter span {
+            color: var(--gold);
+            font-weight: 700;
+        }
+        
+        /* Lightbox */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .lightbox-content {
+            position: relative;
+            max-width: 85%;
+            max-height: 85%;
+        }
+        
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 10px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -45px;
+            right: 0;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        
+        .lightbox-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45px;
+            height: 45px;
+            background: var(--gold);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .lightbox-nav-btn.lightbox-prev {
+            left: -60px;
+        }
+        
+        .lightbox-nav-btn.lightbox-next {
+            right: -60px;
+        }
+        
+        /* Mobile */
+        @media (max-width: 767px) {
+            .gallery-carousel-wrapper {
+                padding: 0 45px;
+            }
+            
+            .gallery-slide {
+                min-width: 100%;
+            }
+            
+            .gallery-slide .gallery-image img {
+                height: 220px;
+            }
+            
+            .gallery-carousel-wrapper .carousel-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+            
+            .lightbox-nav-btn.lightbox-prev {
+                left: 10px;
+            }
+            
+            .lightbox-nav-btn.lightbox-next {
+                right: 10px;
+            }
+        }
+        
+        /* Tablet */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .gallery-slide {
+                min-width: 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-building"></i>
+                <span>SR Grand Banquet Hall</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="occasions.html">Occasions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="facilities.html">Facilities</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="https://wa.me/917993144692" class="btn btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Booking
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Gallery</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Gallery</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Gallery</h2>
+                <div class="section-line"></div>
+                <p class="section-subtitle">Take a virtual tour of our beautiful banquet hall</p>
+            </div>
+            
+            <!-- Category Filter Buttons -->
+            <div class="gallery-filter">
+                <button class="btn btn-filter active" data-category="all">All</button>
+                <button class="btn btn-filter" data-category="venue-exterior">Venue Exterior</button>
+                <button class="btn btn-filter" data-category="entrance-view">Entrance View</button>
+                <button class="btn btn-filter" data-category="main-hall">Main Hall</button>
+                <button class="btn btn-filter" data-category="dining-area">Dining Area</button>
+                <button class="btn btn-filter" data-category="beverages-section">Beverage Section</button>
+                <button class="btn btn-filter" data-category="parking-area">Parking Area</button>
+            </div>
+            
+            <!-- Gallery Carousel -->
+            <div class="gallery-carousel-wrapper">
+                <button class="carousel-btn prev-btn" id="carouselPrev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="gallery-carousel">
+                    <div class="gallery-track" id="galleryTrack">
+                        <!-- Venue Exterior - 6 Photos -->
+                        <div class="gallery-slide" data-category="venue-exterior">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/venue-exterior/venue-exterior-1.jpg" alt="Venue Exterior 1">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Venue Exterior</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="venue-exterior">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/venue-exterior/venue-exterior-2.jpg" alt="Venue Exterior 2">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Venue Exterior</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="venue-exterior">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/venue-exterior/venue-exterior-3.jpg" alt="Venue Exterior 3">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Venue Exterior</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="venue-exterior">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/venue-exterior/venue-exterior-4.jpg" alt="Venue Exterior 4">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Venue Exterior</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="venue-exterior">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/venue-exterior/venue-exterior-5.jpg" alt="Venue Exterior 5">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Venue Exterior</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="venue-exterior">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/venue-exterior/venue-exterior-6.jpg" alt="Venue Exterior 6">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Venue Exterior</h5>
+                        </div>
+                        
+                        <!-- Entrance View - 6 Photos -->
+                        <div class="gallery-slide" data-category="entrance-view">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/entrance-view/entrance-view-1.jpg" alt="Entrance View 1">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Entrance View</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="entrance-view">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/entrance-view/entrance-view-2.jpg" alt="Entrance View 2">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Entrance View</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="entrance-view">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/entrance-view/entrance-view-3.jpg" alt="Entrance View 3">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Entrance View</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="entrance-view">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/entrance-view/entrance-view-4.jpg" alt="Entrance View 4">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Entrance View</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="entrance-view">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/entrance-view/entrance-view-5.jpg" alt="Entrance View 5">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Entrance View</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="entrance-view">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/entrance-view/entrance-view-6.jpg" alt="Entrance View 6">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Entrance View</h5>
+                        </div>
+                        
+                        <!-- Main Hall - 6 Photos -->
+                        <div class="gallery-slide" data-category="main-hall">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/main-hall/main-hall-1.jpg" alt="Main Hall 1">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Main Hall</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="main-hall">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/main-hall/main-hall-2.jpg" alt="Main Hall 2">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Main Hall</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="main-hall">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/main-hall/main-hall-3.jpg" alt="Main Hall 3">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Main Hall</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="main-hall">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/main-hall/main-hall-4.jpg" alt="Main Hall 4">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Main Hall</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="main-hall">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/main-hall/main-hall-5.jpg" alt="Main Hall 5">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Main Hall</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="main-hall">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/main-hall/main-hall-6.jpg" alt="Main Hall 6">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Main Hall</h5>
+                        </div>
+                        
+                        <!-- Dining Area - 6 Photos -->
+                        <div class="gallery-slide" data-category="dining-area">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/dining-area/dining-area-1.jpg" alt="Dining Area 1">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Dining Area</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="dining-area">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/dining-area/dining-area-2.jpg" alt="Dining Area 2">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Dining Area</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="dining-area">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/dining-area/dining-area-3.jpg" alt="Dining Area 3">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Dining Area</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="dining-area">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/dining-area/dining-area-4.jpg" alt="Dining Area 4">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Dining Area</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="dining-area">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/dining-area/dining-area-5.jpg" alt="Dining Area 5">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Dining Area</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="dining-area">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/dining-area/dining-area-6.jpg" alt="Dining Area 6">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Dining Area</h5>
+                        </div>
+                        
+                        <!-- Beverage Section - 6 Photos -->
+                        <div class="gallery-slide" data-category="beverages-section">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/beverages-section/beverages-section-1.jpg" alt="Beverage Section 1">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Beverage Section</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="beverages-section">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/beverages-section/beverages-section-2.jpg" alt="Beverage Section 2">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Beverage Section</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="beverages-section">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/beverages-section/beverages-section-3.jpg" alt="Beverage Section 3">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Beverage Section</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="beverages-section">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/beverages-section/beverages-section-4.jpg" alt="Beverage Section 4">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Beverage Section</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="beverages-section">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/beverages-section/beverages-section-5.jpg" alt="Beverage Section 5">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Beverage Section</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="beverages-section">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/beverages-section/beverages-section-6.jpg" alt="Beverage Section 6">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Beverage Section</h5>
+                        </div>
+                        
+                        <!-- Parking Area - 6 Photos -->
+                        <div class="gallery-slide" data-category="parking-area">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/parking-area/parking-area-1.jpg" alt="Parking Area 1">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Parking Area</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="parking-area">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/parking-area/parking-area-2.jpg" alt="Parking Area 2">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Parking Area</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="parking-area">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/parking-area/parking-area-3.jpg" alt="Parking Area 3">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Parking Area</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="parking-area">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/parking-area/parking-area-4.jpg" alt="Parking Area 4">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Parking Area</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="parking-area">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/parking-area/parking-area-5.jpg" alt="Parking Area 5">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Parking Area</h5>
+                        </div>
+                        <div class="gallery-slide" data-category="parking-area">
+                            <div class="gallery-image">
+                                <img src="assets/images/gallery/parking-area/parking-area-6.jpg" alt="Parking Area 6">
+                                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                            </div>
+                            <h5>Parking Area</h5>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-btn next-btn" id="carouselNext">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Image Counter -->
+            <div class="gallery-counter">
+                <span id="currentImage">1</span> / <span id="totalImages">36</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-brand">
+                        <i class="fas fa-building"></i>
+                        <span>SR Grand Banquet Hall</span>
+                    </div>
+                    <p class="footer-about">Your perfect venue for weddings, celebrations, and corporate events. With over 6 years of experience in creating memorable moments.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/917993144692" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="occasions.html">Occasions</a></li>
+                        <li><a href="facilities.html">Facilities</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone"></i> 79931 44692</li>
+                        <li><i class="fas fa-phone"></i> 79955 67871</li>
+                        <li><i class="fas fa-phone"></i> 93472 32287</li>
+                        <li><i class="fas fa-map-marker-alt"></i> SR Grand Banquet Hall, Main Road</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5>Opening Hours</h5>
+                    <div class="opening-hours">
+                        <div class="d-flex justify-content-between">
+                            <span>Mon - Sun:</span>
+                            <span>9:00 AM - 10:00 PM</span>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/917993144692" class="btn btn-gold w-100 mt-3" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Book via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 SR Grand Banquet Hall. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/917993144692" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/script.js"></script>
+    
+    <!-- Gallery Carousel Script -->
+    <script>
+    $(document).ready(function() {
+        var currentIndex = 0;
+        var currentCategory = 'all';
+        var $track = $('#galleryTrack');
+        
+        function getVisibleSlides() {
+            return currentCategory === 'all' 
+                ? $('.gallery-slide') 
+                : $('.gallery-slide[data-category="' + currentCategory + '"]');
+        }
+        
+        function getSlidesPerView() {
+            if ($(window).width() < 768) return 1;
+            if ($(window).width() < 992) return 2;
+            return 3;
+        }
+        
+        function updateCarousel() {
+            var $slides = getVisibleSlides();
+            var slidesPerView = getSlidesPerView();
+            var totalSlides = $slides.length;
+            var maxIndex = Math.max(0, totalSlides - slidesPerView);
+            
+            // Clamp currentIndex
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+            if (currentIndex < 0) currentIndex = 0;
+            
+            // Move track
+            var slideWidth = 100 / slidesPerView;
+            $track.css('transform', 'translateX(-' + (currentIndex * slideWidth / 3 * 3) + '%)');
+            $track.css('transform', 'translateX(-' + (currentIndex * (100 / totalSlides) * (3 / slidesPerView)) + '%)');
+            
+            // Simpler: move by percentage per slide
+            var slidePercent = 100 / slidesPerView;
+            // Actually use individual slide width
+            var slidePx = $slides.first().outerWidth(true);
+            if (!slidePx) slidePx = $track.parent().width() / slidesPerView;
+            $track.css('transform', 'translateX(-' + (currentIndex * slidePx) + 'px)');
+            
+            // Update counter
+            $('#currentImage').text(currentIndex + 1);
+            $('#totalImages').text(Math.max(1, totalSlides - slidesPerView + 1));
+            
+            // Update buttons
+            $('#carouselPrev').prop('disabled', currentIndex === 0);
+            $('#carouselNext').prop('disabled', currentIndex >= maxIndex);
+        }
+        
+        // Next button
+        $('#carouselNext').click(function() {
+            var $slides = getVisibleSlides();
+            var slidesPerView = getSlidesPerView();
+            var maxIndex = Math.max(0, $slides.length - slidesPerView);
+            
+            if (currentIndex < maxIndex) {
+                currentIndex++;
+                updateCarousel();
+            }
+        });
+        
+        // Previous button
+        $('#carouselPrev').click(function() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCarousel();
+            }
+        });
+        
+        // Category filter
+        $('.btn-filter').click(function() {
+            $('.btn-filter').removeClass('active');
+            $(this).addClass('active');
+            
+            currentCategory = $(this).data('category');
+            currentIndex = 0;
+            
+            // Show/hide slides
+            if (currentCategory === 'all') {
+                $('.gallery-slide').show();
+            } else {
+                $('.gallery-slide').hide();
+                $('.gallery-slide[data-category="' + currentCategory + '"]').show();
+            }
+            
+            // Reset track position
+            $track.css('transform', 'translateX(0)');
+            
+            updateCarousel();
+        });
+        
+        // Window resize
+        $(window).resize(function() {
+            updateCarousel();
+        });
+        
+        // Lightbox
+        var allImages = [];
+        var currentImgIndex = 0;
+        
+        function buildLightboxImageList() {
+            allImages = [];
+            getVisibleSlides().each(function() {
+                allImages.push($(this).find('img').attr('src'));
+            });
+        }
+        
+        $(document).on('click', '.gallery-slide .gallery-image', function() {
+            buildLightboxImageList();
+            var $slide = $(this).closest('.gallery-slide');
+            var visibleSlides = getVisibleSlides();
+            currentImgIndex = visibleSlides.index($slide);
+            
+            openLightbox(allImages[currentImgIndex]);
+        });
+        
+        function openLightbox(imgSrc) {
+            var lightbox = '<div class="lightbox-overlay">' +
+                '<button class="lightbox-nav-btn lightbox-prev"><i class="fas fa-chevron-left"></i></button>' +
+                '<div class="lightbox-content">' +
+                    '<img src="' + imgSrc + '" alt="Gallery Image">' +
+                    '<button class="lightbox-close"><i class="fas fa-times"></i></button>' +
+                '</div>' +
+                '<button class="lightbox-nav-btn lightbox-next"><i class="fas fa-chevron-right"></i></button>' +
+            '</div>';
+            
+            $('body').append(lightbox).css('overflow', 'hidden');
+        }
+        
+        function navigateLightbox(direction) {
+            if (direction === 'next') {
+                currentImgIndex = (currentImgIndex + 1) % allImages.length;
+            } else {
+                currentImgIndex = (currentImgIndex - 1 + allImages.length) % allImages.length;
+            }
+            $('.lightbox-content img').attr('src', allImages[currentImgIndex]);
+        }
+        
+        $(document).on('click', '.lightbox-close, .lightbox-overlay', function(e) {
+            if ($(e.target).hasClass('lightbox-overlay') || $(e.target).closest('.lightbox-close').length) {
+                $('.lightbox-overlay').remove();
+                $('body').css('overflow', '');
+            }
+        });
+        
+        $(document).on('click', '.lightbox-prev', function(e) {
+            e.stopPropagation();
+            navigateLightbox('prev');
+        });
+        
+        $(document).on('click', '.lightbox-next', function(e) {
+            e.stopPropagation();
+            navigateLightbox('next');
+        });
+        
+        $(document).on('keydown', function(e) {
+            if ($('.lightbox-overlay').length) {
+                if (e.key === 'Escape') {
+                    $('.lightbox-overlay').remove();
+                    $('body').css('overflow', '');
+                } else if (e.key === 'ArrowLeft') {
+                    navigateLightbox('prev');
+                } else if (e.key === 'ArrowRight') {
+                    navigateLightbox('next');
+                }
+            }
+        });
+        
+        // Initialize
+        updateCarousel();
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1300 @@
+/* ========================================
+   SR Grand Banquet Hall - Main Stylesheet
+   ======================================== */
+
+/* Variables */
+:root {
+    --gold: #D4AF37;
+    --gold-dark: #B8960C;
+    --gold-light: #E5C76B;
+    --dark: #1a1a1a;
+    --dark-footer: #0d0d0d;
+    --white: #ffffff;
+    --gray-light: #f8f9fa;
+    --gray: #6c757d;
+    --primary: #0d6efd;
+    --whatsapp: #25D366;
+}
+
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Colors */
+.text-gold { color: var(--gold) !important; }
+.bg-gold { background-color: var(--gold) !important; }
+
+/* Buttons */
+.btn-gold {
+    background: var(--gold);
+    color: white !important;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+    background: var(--gold-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+}
+
+.btn-outline-gold {
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 500;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+    background: var(--gold);
+    color: white;
+}
+
+.btn-whatsapp {
+    background: var(--whatsapp);
+    color: white !important;
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-whatsapp:hover {
+    background: #128C7E;
+    transform: translateY(-2px);
+}
+
+/* Section Styles */
+.section-padding {
+    padding: 80px 0;
+}
+
+.section-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.section-line {
+    width: 80px;
+    height: 4px;
+    background: var(--gold);
+    margin: 0 auto 20px;
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    color: var(--gray);
+    font-size: 1.1rem;
+}
+
+.page-header {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('../images/banners/hero-bg.jpg') center/cover;
+    padding: 150px 0 80px;
+    text-align: center;
+    color: white;
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.page-header .breadcrumb {
+    background: transparent;
+    justify-content: center;
+}
+
+.page-header .breadcrumb-item a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.page-header .breadcrumb-item.active {
+    color: rgba(255,255,255,0.7);
+}
+
+/* ========================================
+   Navigation with Animations
+   ======================================== */
+.navbar {
+    padding: 15px 0;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.navbar.scrolled {
+    padding: 10px 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 600;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.02);
+}
+
+.navbar-brand i {
+    font-size: 1.6rem;
+    color: var(--gold);
+    margin-right: 8px;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: #333 !important;
+    margin: 0 8px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--gold) !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 80%;
+}
+
+/* Menu Click Animation */
+.nav-link:active {
+    transform: scale(0.95);
+}
+
+/* ========================================
+   Hero Section (Home Page)
+   ======================================== */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
+                url('../images/banners/hero-bg.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    padding: 60px 0;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    animation: fadeInDown 1s ease;
+}
+
+.hero-subtitle {
+    font-size: 1.8rem;
+    font-weight: 300;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+.hero-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.4s ease;
+    animation: fadeInUp 1s ease 0.5s both;
+}
+
+.hero-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.hero-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    transition: transform 0.3s ease;
+}
+
+.hero-card:hover .hero-icon {
+    transform: rotate(360deg);
+}
+
+.hero-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+.hero-card h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.hero-card p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.hero-buttons {
+    margin-top: 50px;
+    animation: fadeInUp 1s ease 0.7s both;
+}
+
+.hero-buttons .btn {
+    transition: all 0.3s ease;
+}
+
+.hero-buttons .btn:hover {
+    transform: translateY(-5px);
+}
+
+.hero-buttons .btn:active {
+    transform: scale(0.95);
+}
+
+.btn-outline-light {
+    border: 2px solid white;
+    color: white !important;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+    background: white;
+    color: var(--dark) !important;
+}
+
+/* ========================================
+   About Section
+   ======================================== */
+.about-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.5s ease;
+}
+
+.about-image:hover img {
+    transform: scale(1.02);
+}
+
+.about-content p {
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+.hall-list {
+    list-style: none;
+    padding: 0;
+}
+
+.hall-list li {
+    padding: 8px 0;
+    font-size: 1.05rem;
+    transition: transform 0.3s ease;
+}
+
+.hall-list li:hover {
+    transform: translateX(10px);
+}
+
+.hall-list li i {
+    margin-right: 10px;
+    color: var(--gold);
+}
+
+.capacity-badge {
+    background: var(--gold);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.capacity-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+}
+
+.capacity-badge i {
+    font-size: 1.3rem;
+}
+
+/* ========================================
+   Occasions Section
+   ======================================== */
+.occasion-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid var(--gold);
+    height: 100%;
+    transition: all 0.4s ease;
+}
+
+.occasion-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.occasion-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    transition: all 0.4s ease;
+}
+
+.occasion-card:hover .occasion-icon {
+    transform: scale(1.1) rotate(10deg);
+}
+
+.occasion-icon i {
+    font-size: 1.8rem;
+    color: white;
+}
+
+.occasion-card h4 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.occasion-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.occasion-card ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.occasion-card ul li:hover {
+    padding-left: 10px;
+    color: var(--gold);
+}
+
+.occasion-card ul li:last-child {
+    border-bottom: none;
+}
+
+.occasion-card ul li i {
+    color: var(--gold);
+    margin-right: 10px;
+}
+
+/* ========================================
+   Facilities Section
+   ======================================== */
+.facility-item {
+    text-align: center;
+    padding: 25px 15px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s ease;
+    height: 100%;
+}
+
+.facility-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+.facility-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    transition: all 0.4s ease;
+}
+
+.facility-item:hover .facility-icon {
+    transform: scale(1.15) rotate(360deg);
+}
+
+.facility-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.facility-item p {
+    font-weight: 500;
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   Gallery Filter Buttons
+   ======================================== */
+.gallery-filter {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.btn-filter {
+    background: white;
+    border: 1px solid #ddd;
+    color: #333;
+    padding: 10px 25px;
+    border-radius: 30px;
+    margin: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-filter:hover,
+.btn-filter.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   Reviews Section
+   ======================================== */
+.google-rating {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.rating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.rating-badge:hover {
+    transform: scale(1.05);
+}
+
+.rating-badge .fa-google {
+    font-size: 1.5rem;
+    color: #4285F4;
+}
+
+.rating-badge strong {
+    font-size: 1.3rem;
+    color: var(--dark);
+}
+
+.review-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    height: 100%;
+    transition: all 0.4s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.review-avatar {
+    width: 50px;
+    height: 50px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-right: 15px;
+    transition: all 0.3s ease;
+}
+
+.review-card:hover .review-avatar {
+    transform: scale(1.1);
+}
+
+.review-info h5 {
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.stars {
+    color: #ffc107;
+}
+
+.review-text {
+    color: #666;
+    margin-bottom: 0;
+}
+
+/* ========================================
+   FAQ Section
+   ======================================== */
+.accordion-item {
+    border: none;
+    margin-bottom: 15px;
+    border-radius: 10px !important;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.accordion-item:hover {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.accordion-button {
+    padding: 20px 25px;
+    font-weight: 500;
+    background: white;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.accordion-button:not(.collapsed) {
+    background: var(--gold);
+    color: white;
+    box-shadow: none;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.accordion-button::after {
+    filter: invert(0);
+    transition: transform 0.3s ease;
+}
+
+.accordion-button:not(.collapsed)::after {
+    filter: invert(1);
+    transform: rotate(180deg);
+}
+
+.accordion-body {
+    padding: 20px 25px;
+    background: white;
+    color: #666;
+}
+
+/* ========================================
+   Contact Section - Redesigned Cards
+   ======================================== */
+.contact-card-new {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    height: 100%;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.contact-card-new:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Header with Gold Background */
+.contact-card-header {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    padding: 30px 20px;
+    position: relative;
+}
+
+.contact-card-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.contact-avatar {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 2.2rem;
+    color: var(--gold);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.4s ease;
+}
+
+.contact-card-new:hover .contact-avatar {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* Card Body */
+.contact-card-body {
+    padding: 35px 25px 25px;
+}
+
+.contact-role-new {
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.contact-name-new {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--dark);
+}
+
+/* Phone Number Styling */
+.contact-phone-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-phone-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    transition: all 0.3s ease;
+}
+
+.contact-phone-list li:last-child {
+    border-bottom: none;
+}
+
+.contact-phone-list li:hover {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.contact-phone-list .label {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-phone-list a {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--dark);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-phone-list a:hover {
+    color: var(--gold);
+}
+
+.contact-phone-list a i {
+    color: var(--gold);
+    font-size: 1rem;
+}
+
+/* Location Section */
+.location-section {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.location-title {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.location-title i {
+    color: var(--gold);
+    margin-right: 10px;
+}
+
+.map-container {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 400px;
+    border: none;
+}
+
+.address-box {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.address-box h5 {
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.address-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* ========================================
+   Opening Hours - Detailed
+   ======================================== */
+.opening-hours-detailed {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.hours-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.hours-title i {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.hours-title h4 {
+    font-weight: 600;
+}
+
+.hours-list {
+    list-style: none;
+    padding: 0;
+}
+
+.hours-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    transition: all 0.3s ease;
+}
+
+.hours-list li:hover {
+    background: #f8f9fa;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 8px;
+}
+
+.hours-list li:last-child {
+    border-bottom: none;
+}
+
+.hours-list li .day {
+    font-weight: 500;
+}
+
+.hours-list li .time {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.hours-note {
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    background: var(--gray-light);
+    border-radius: 10px;
+}
+
+.hours-note i {
+    color: var(--gold);
+    margin-right: 8px;
+}
+
+/* ========================================
+   Follow Section
+   ======================================== */
+.follow-section {
+    padding: 50px 0;
+    background: var(--gray-light);
+}
+
+.follow-section h4 {
+    margin-bottom: 25px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-icon {
+    width: 55px;
+    height: 55px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white !important;
+    font-size: 1.5rem;
+    transition: all 0.4s ease;
+}
+
+.social-icon:hover {
+    background: var(--gold-dark);
+    transform: translateY(-8px) rotate(360deg);
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.footer {
+    background: var(--dark);
+    color: white;
+    padding: 60px 0 0;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--gold);
+}
+
+.footer-brand i {
+    font-size: 1.6rem;
+}
+
+.footer-about {
+    color: #aaa;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: all 0.4s ease;
+}
+
+.footer-social a:hover {
+    background: var(--gold);
+    transform: translateY(-5px) rotate(360deg);
+}
+
+.footer h5 {
+    color: var(--gold);
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.footer-links,
+.footer-contact {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li,
+.footer-contact li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #aaa;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+    transform: translateX(5px);
+}
+
+.footer-contact li {
+    color: #aaa;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.footer-contact li:hover {
+    color: white;
+}
+
+.footer-contact li i {
+    color: var(--gold);
+    width: 20px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 25px 0;
+    margin-top: 40px;
+}
+
+.footer-bottom p {
+    margin-bottom: 0;
+    color: #888;
+    text-align: center;
+}
+
+/* ========================================
+   Floating WhatsApp Button
+   ======================================== */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: var(--whatsapp);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white !important;
+    font-size: 2rem;
+    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+    z-index: 999;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.15);
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* ========================================
+   Back to Top Button
+   ======================================== */
+#backToTop {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: none;
+    z-index: 998;
+    padding: 0;
+    background: var(--gold);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#backToTop:hover {
+    background: var(--gold-dark);
+    transform: translateY(-5px);
+}
+
+/* ========================================
+   Animation Classes & Keyframes
+   ======================================== */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-on-scroll.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* ========================================
+   Logo Styles
+   ======================================== */
+.logo-img {
+    height: 50px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+    transform: scale(1.05);
+}
+
+.logo-fallback {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.logo-fallback i {
+    font-size: 1.8rem;
+    color: var(--gold);
+}
+
+/* ========================================
+   Address Card Styles
+   ======================================== */
+.address-full {
+    margin-bottom: 25px;
+}
+
+.address-card {
+    background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+    border-radius: 15px;
+    padding: 25px 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid var(--gold);
+    transition: all 0.3s ease;
+}
+
+.address-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.address-card > i {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-top: 5px;
+}
+
+.address-content h5 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.address-content p {
+    margin-bottom: 5px;
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.address-content p:last-child {
+    margin-bottom: 0;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+/* ========================================
+   Responsive Styles
+   ======================================== */
+@media (max-width: 991px) {
+    .hero-title { font-size: 3rem; }
+    .hero-subtitle { font-size: 1.4rem; }
+    .section-title { font-size: 2rem; }
+    .page-header h1 { font-size: 2.5rem; }
+    
+    .navbar-collapse {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-top: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .lightbox-nav.prev { left: 10px; }
+    .lightbox-nav.next { right: 10px; }
+}
+
+@media (max-width: 767px) {
+    .hero-title { font-size: 2.5rem; }
+    .hero-subtitle { font-size: 1.2rem; }
+    .section-title { font-size: 1.8rem; }
+    .page-header { padding: 120px 0 60px; }
+    .page-header h1 { font-size: 2rem; }
+    
+    .hero-buttons .btn {
+        display: block;
+        width: 100%;
+        margin: 10px 0 !important;
+    }
+    
+    .section-padding { padding: 50px 0; }
+    .contact-card-new { padding: 25px; }
+    .address-buttons { flex-direction: column; }
+    .address-buttons .btn { width: 100%; }
+    .gallery-nav { width: 40px; height: 40px; font-size: 1.2rem; }
+}
+
+@media (max-width: 575px) {
+    .hero-title { font-size: 2rem; }
+    .hero-card h3 { font-size: 1.4rem; }
+    .section-title { font-size: 1.6rem; }
+    .contact-name-new { font-size: 1.3rem; }
+    
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        bottom: 20px;
+        right: 20px;
+    }
+}
